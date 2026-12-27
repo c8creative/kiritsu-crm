@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import DropdownMessage from './DropdownMessage';
 import DropdownNotification from './DropdownNotification';
 import DropdownUser from './DropdownUser';
-import Logo from '../../images/brand/kiritsu-crm-logo.png';
+import { brand } from '../../brand';
 import GlobalSearch from './GlobalSearch';
 import { useBranding } from '../../hooks/useBranding';
 
@@ -60,7 +59,7 @@ const Header = (props: {
           {/* <!-- Hamburger Toggle BTN --> */}
 
           <Link className="block flex-shrink-0 lg:hidden" to="/">
-            <img src={logoUrl || Logo} alt="Logo" className="h-8 w-auto rounded-lg" />
+            <img src={logoUrl || brand.logo} alt={brand.appName} className="h-8 w-auto rounded-lg" />
           </Link>
         </div>
 
@@ -77,9 +76,6 @@ const Header = (props: {
             <DropdownNotification />
             {/* <!-- Notification Menu Area --> */}
 
-            {/* <!-- Chat Notification Area --> */}
-            {/* <DropdownMessage /> */}
-            {/* <!-- Chat Notification Area --> */}
           </ul>
 
           {/* <!-- User Area --> */}

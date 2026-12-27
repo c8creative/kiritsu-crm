@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Only used for a logo uploaded from Settings. Each account can manage its
+// own logo: pictures only, up to 2 MB.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /branding/{uid}/logo {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

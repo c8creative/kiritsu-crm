@@ -1,18 +1,55 @@
-rules_version='2'
+rules_version = '2';
 
+// Every record is stamped with the account that created it (owner_id).
+// An account can only see and change its own records. Anything not listed
+// here, and anyone who isn't signed in, is refused.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      // This rule allows anyone with your database reference to view, edit,
-      // and delete all data in your database. It is useful for getting
-      // started, but it is configured to expire after 30 days because it
-      // leaves your app open to attackers. At that time, all client
-      // requests to your database will be denied.
-      //
-      // Make sure to write security rules for your app before that time, or
-      // else all client requests to your database will be denied until you
-      // update your rules.
-      allow read, write: if request.time < timestamp.date(2026, 4, 13);
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMine() {
+      return signedIn() && resource.data.owner_id == request.auth.uid;
+    }
+    function staysMine() {
+      return signedIn() && request.resource.data.owner_id == request.auth.uid;
+    }
+
+    match /leads/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+    match /connections/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+    match /opportunities/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+    match /activities/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+    match /jobs/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+    match /visits/{id} {
+      allow read, delete: if isMine();
+      allow create: if staysMine();
+      allow update: if isMine() && staysMine();
+    }
+
+    // Settings and branding are stored under the account's own id.
+    match /user_settings/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
   }
 }

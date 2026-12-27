@@ -1,0 +1,17 @@
+{
+  "appName": "Kiritsu CRM",
+  "companyName": "Kiritsu Services",
+  "signUpMessage": "Sign up to modernize your customer retention",
+  "logo": "/logo.png",
+  "icon": "/favicon.png",
+  "colors": {
+    "primary": "#12121C",
+    "sidebar": "#12121C",
+    "sidebarHighlight": "#333A48",
+    "background": "#FAF9F6"
+  },
+  "credit": {
+    "text": "C8Creates",
+    "url": "https://c8creates.com"
+  }
+}

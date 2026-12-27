@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import Logo from '../../images/brand/kiritsu-crm-logo.png';
+import { brand } from '../../brand';
+import BrandCredit from '../BrandCredit';
 import { 
   MdOutlineInbox, 
   MdOutlineViewWeek, 
@@ -97,7 +98,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
         color: sidebarText || undefined
       }}
       className={`absolute left-0 top-0 z-9999 flex h-screen w-72.5 flex-col overflow-y-hidden duration-300 ease-linear lg:static lg:translate-x-0 ${
-        sidebarBg ? '' : 'bg-black dark:bg-boxdark'
+        sidebarBg ? '' : 'bg-sidebar dark:bg-boxdark'
       } ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}
@@ -105,7 +106,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
       {/* <!-- SIDEBAR HEADER --> */}
       <div className="flex items-center justify-between gap-2 px-6 py-5.5 lg:py-6.5">
         <NavLink to="/">
-          <img src={logoUrl || Logo} alt="CRM Logo" className="h-32 w-auto mx-auto rounded-xl" />
+          <img src={logoUrl || brand.logo} alt={companyName || brand.appName} className="h-32 w-auto mx-auto rounded-xl" />
         </NavLink>
 
         <button
@@ -148,8 +149,8 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
                     style={activeStyles}
                     className={`group relative flex items-center gap-4 rounded-lg py-3 px-4 font-medium duration-300 ease-in-out ${
                       isActive 
-                        ? (!sidebarHighlight ? 'bg-graydark dark:bg-meta-4 text-white' : '') 
-                        : (sidebarText ? '' : 'text-slate-400 hover:bg-graydark dark:hover:bg-meta-4')
+                        ? (!sidebarHighlight ? 'bg-sidebar-highlight dark:bg-meta-4 text-white' : '') 
+                        : (sidebarText ? '' : 'text-slate-400 hover:bg-sidebar-highlight dark:hover:bg-meta-4')
                     }`}
                   >
                     <span style={{ color: isActive ? (sidebarText || 'white') : (sidebarText || undefined) }}>
@@ -168,7 +169,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
         <button
           onClick={() => signOut()}
           style={{ color: sidebarText || undefined }}
-          className="group relative flex w-full items-center gap-4 rounded-lg py-3 px-4 font-medium duration-300 ease-in-out hover:bg-black/10 dark:hover:bg-white/10 mb-4"
+          className={`group relative flex w-full items-center gap-4 rounded-lg py-3 px-4 font-medium duration-300 ease-in-out hover:bg-black/10 dark:hover:bg-white/10 mb-4 ${sidebarText ? '' : 'text-slate-400'}`}
         >
           <span className={sidebarText ? '' : 'group-hover:text-white'}>
             <MdOutlineLogout size={22} />
@@ -177,7 +178,7 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }: SidebarProps) => {
         </button>
         <div className="text-center">
             <p className="text-[10px] font-medium font-inter tracking-wider" style={{ color: sidebarText ? `${sidebarText}99` : '#64748b' }}>
-              © 2026 {companyName || 'Kiritsu Services'} | C8Creates
+              <BrandCredit companyName={companyName} />
             </p>
         </div>
       </div>

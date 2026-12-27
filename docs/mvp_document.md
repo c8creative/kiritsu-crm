@@ -1,53 +1,45 @@
-# MVP Document: Kiritsu CRM
+# Kiritsu CRM: MVP document
 
-## Overview
-Kiritsu CRM is a single-user commercial Customer Relationship Management (CRM) tool specifically designed for Squeegee Samurai / Kiritsu Clean. The application serves to track leads, convert them to accounts, manage sales pipelines, and handle recurring jobs and visits.
+## What it is
 
-## Target Audience
-- **Internal Use Only:** Single-user owner/operator managing commercial cleaning operations, sales outreach, and scheduling.
+A free CRM that a small service business runs for itself under its own brand. It began as an internal tool for one cleaning business and is now set up so any business can rebrand it and run its own copy.
 
-## Core Features (MVP)
-The MVP currently encompasses the following functional modules:
+It is not a shared online service. There is no central database and no billing. Each business has its own Firebase project, and nobody else holds its customer data.
 
-1. **Authentication**
-   - Single-user login system.
-   - Originally built with Supabase Auth, currently migrated to **Firebase Authentication** to ensure stable hosting without free-tier platform pausing.
+## Who it's for
 
-2. **Lead Management (Inbox)**
-   - Capture new leads (via CSV import or manual entry).
-   - Track lead status, source, phone, email, and location.
-   - Lead conversion to "Account" and "Opportunity" pipelines.
+Owner-operators of local service businesses, such as cleaning, landscaping, pool care and repairs. They sell by quote, visit on a schedule, and don't need a large sales system.
 
-3. **Account & Contact Management**
-   - Track converted accounts and their status.
-   - Store related contacts, locations, historical activities, and files for a single business entity.
+## What's built
 
-4. **Sales Pipeline (Opportunities)**
-   - Drag-and-drop Kanban board (using `@dnd-kit`) to visually track deal stages.
-   - Stages: *New, Contacted, Walkthrough Scheduled, Quote Sent, Negotiation, Won (Recurring), Lost / Not Now*.
-   - Track expected monthly value, probabilities, and follow-up dates.
+1. **Accounts:** sign in with email and password or Google, and reset a password.
+2. **Leads:** add by hand or import a CSV file. Convert a lead to a customer, which also opens a deal in the pipeline.
+3. **Connections:** contact details, status, notes and activity, with that customer's deals and jobs.
+4. **Pipeline:** a drag-and-drop board. Stages are New, Contacted, Quote Pending, Quote Sent, Negotiation, Won, and Lost / Not Now.
+5. **Follow-ups:** a date and note on a deal, listed on the dashboard.
+6. **Jobs and visits:** how often, which day and the price per visit. Visits are scheduled, then marked complete.
+7. **Branding:** name, logo, colors and footer credit in `brand.json`, with some of it also in Settings.
+8. **Privacy:** database rules that let each account reach only its own records.
 
-5. **Jobs & Visits**
-   - **Jobs:** Define recurring service agreements for winning accounts (e.g., frequency, day of week, price per visit).
-   - **Visits:** Tracking individual physical site visits linked to a master job, allowing the owner to mark services as "scheduled" or "completed."
+## Limits
 
-## Technical Architecture & Infrastructure
+- One login per business.
+- No email or text messages are sent.
+- Uploading a logo in the app needs Firebase's pay-as-you-go plan. Replacing the logo file does not.
 
-- **Frontend:** React + Vite, built as a single-page application (SPA).
-- **Branding**: Squeegee Samurai Brand Guide (Typography: Nunito/Inter, Colors: Aka/Sumi/Washi).
-- **Styling:** Tailwind CSS + TailAdmin React template.
-- **Backend / Database:** 
-  - *Current:* **Firebase Firestore** for database, capturing all relational patterns (Leads, Accounts, Jobs) through NoSQL document collections.
-  - *Historical Context:* Originally designed with a Postgres schema on Supabase (with complex Triggers and Row Level Security). It was migrated to Firebase to avoid the Supabase free-tier database sleep cycle which disrupted usability.
-- **Hosting / Deployments:** Fully static capable, ready for deployment on Vercel or Firebase Hosting.
+## What's next
 
-## Roadmap & Next Steps
-Based on the historical context and the recent migration to Firebase, the core backend logic is complete. The immediate next steps for Post-MVP iterations are:
+In this order:
 
-### 1. PWA Support (Progressive Web App)
-- Add `manifest.json` and icons to allow "Install to Home Screen" on iOS/Android.
-- Ensure the app provides a full-screen, app-like experience for field operations.
+1. **Website leads:** a contact form on the business's website that adds a lead by itself.
+2. **Install on a phone:** add the app to the home screen, for use between visits.
+3. **Shared access:** let staff work in the same CRM.
+4. **Email follow-ups:** reminders for the owner first, then simple campaigns to customers.
 
-### 2. Website Integration & Automation
-- Standardize the website form payload to insert directly into the `leads` collection.
-- **Firebase Automation:** Implement the equivalent of the old Postgres `auto_convert_website_lead` trigger (e.g., via a Firebase Cloud Function or Firestore Trigger). When a lead with `source: 'website'` is created, it should automatically generate the associated Account, Contact, Opportunity, Activity, and tomorrow's Follow-up task.
+The first two are described in [implementation_plan.md](implementation_plan.md).
+
+## How it's built
+
+- **App:** React, TypeScript and Vite, styled with Tailwind CSS.
+- **Data and sign-in:** Firebase Firestore and Firebase Authentication.
+- **Hosting:** Firebase Hosting, or any host for static sites.

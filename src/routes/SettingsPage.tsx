@@ -86,7 +86,7 @@ const SettingsPage = () => {
         setTimeout(() => setMessage(''), 3000);
     } catch (err) {
         console.error('Error uploading logo:', err);
-        setMessage('Error uploading logo');
+        setMessage('Error: the logo was not uploaded. Uploads need Firebase Storage (see the README).');
     } finally {
         setUploading(false);
     }
@@ -146,7 +146,7 @@ const SettingsPage = () => {
     try {
         await updateUserSettings({ branding: newBranding });
         window.dispatchEvent(new CustomEvent('branding-updated', { detail: newBranding }));
-        setMessage('Theme reset to Kiritsu default');
+        setMessage('Theme reset to default');
         setTimeout(() => setMessage(''), 3000);
     } catch (err) {
         console.error('Error resetting theme:', err);
@@ -193,7 +193,7 @@ const SettingsPage = () => {
       bg: null, 
       text: null, 
       highlight: null, 
-      class: 'bg-black' 
+      class: 'bg-sidebar' 
     },
     { 
       name: 'Slate Deep', 
@@ -217,7 +217,7 @@ const SettingsPage = () => {
       class: 'bg-gradient-to-br from-[#4338ca] to-[#312e81]' 
     },
     { 
-      name: 'Kiritsu Gradient', 
+      name: 'Bright Blue', 
       bg: 'linear-gradient(180deg, #3c50e0 0%, #3142bc 100%)', 
       text: '#ffffff', 
       highlight: '#2f3fac', 
@@ -374,7 +374,7 @@ const SettingsPage = () => {
                         onClick={handleResetTheme}
                         className="text-[10px] font-bold uppercase text-primary hover:underline px-2 py-1 rounded bg-primary/5"
                     >
-                        Reset to Kiritsu Default
+                        Reset to Default
                     </button>
                   </div>
                   <div className="grid grid-cols-4 sm:grid-cols-8 gap-4 mb-6">

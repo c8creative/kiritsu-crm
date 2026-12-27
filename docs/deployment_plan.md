@@ -1,6 +1,6 @@
 # Firebase Hosting Deployment Plan
 
-This document outlines the deployment strategy for the Kiritsu CRM Lite application utilizing Firebase Hosting. The application is a Single-Page Application (SPA) built with Vite and React.
+This document outlines the deployment strategy for Kiritsu CRM utilizing Firebase Hosting. The application is a Single-Page Application (SPA) built with Vite and React.
 
 ## 1. Local Build & Deployment
 
@@ -17,7 +17,7 @@ firebase login
    ```bash
    npm run build
    ```
-2. **Deploy to Firebase Hosting**: This uploads the contents of the `dist/` directory to the `kiritsu-crm-lite` Firebase project.
+2. **Deploy to Firebase Hosting**: This uploads the contents of the `dist/` directory to your Firebase project (the one chosen with `firebase use --add`).
    ```bash
    firebase deploy --only hosting
    ```
@@ -46,4 +46,4 @@ This wizard will automatically:
 
 ## Rollbacks
 
-If a bad deployment occurs, you can rollback to a previous version instantaneously from the [Firebase Console Hosting Page](https://console.firebase.google.com/project/kiritsu-crm-lite/hosting/sites). Click the three dots next to any previous release and select "Rollback".
+If a bad deployment occurs, you can rollback to a previous version instantaneously from **Hosting** in the [Firebase console](https://console.firebase.google.com). Click the three dots next to any previous release and select "Rollback".

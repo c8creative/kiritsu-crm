@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { signIn, signUp, signInWithGoogle, resetPassword } from '../lib/db'
 import { auth } from '../lib/firebase'
-import Logo from '../images/brand/kiritsu-crm-logo.png'
+import { brand } from '../brand'
+import BrandCredit from '../components/BrandCredit'
 
 export default function AuthPage() {
   const [email, setEmail] = useState('')
@@ -54,7 +55,7 @@ export default function AuthPage() {
     <div className="min-h-screen flex items-center justify-center p-4 bg-whiten dark:bg-boxdark-2">
       <div className="rounded-[25px] border border-stroke bg-white shadow-default dark:border-strokedark dark:bg-boxdark w-full max-w-[420px] p-8 sm:p-10 flex flex-col items-center">
         <div className="mb-4">
-          <img src={Logo} alt="Kiritsu CRM" className="h-24 w-auto" />
+          <img src={brand.logo} alt={brand.appName} className="h-24 w-auto" />
         </div>
         <h2 className="mb-2 text-2xl font-bold font-nunito text-black dark:text-white sm:text-title-xl2 text-center">
           {isForgotPassword ? 'Reset Password' : isSignUp ? 'Create an Account' : 'Welcome Back'}
@@ -63,8 +64,8 @@ export default function AuthPage() {
           {isForgotPassword 
             ? 'Enter your email to receive a password reset link'
             : isSignUp 
-              ? 'Sign up to modernize your customer retention' 
-              : 'Log in to continue to Kiritsu CRM'}
+              ? brand.signUpMessage 
+              : `Log in to continue to ${brand.appName}`}
         </p>
 
         {!auth && (
@@ -226,7 +227,7 @@ export default function AuthPage() {
 
         <div className="mt-8 text-center border-t border-stroke dark:border-strokedark pt-6 w-full">
           <p className="text-[10px] font-medium text-slate-400 dark:text-slate-500 tracking-widest">
-            © 2026 Kiritsu Services | C8Creates
+            <BrandCredit />
           </p>
         </div>
       </div>

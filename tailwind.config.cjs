@@ -1,5 +1,6 @@
 const defaultTheme = require('tailwindcss/defaultTheme');
 const colors = require('tailwindcss/colors');
+const brand = require('./brand.json');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {
@@ -39,8 +40,13 @@ module.exports = {
         bodydark: '#AEB7C0',
         bodydark1: '#DEE4EE',
         bodydark2: '#8A99AF',
-        primary: '#12121C', // Using Sumi 900 as Primary (Black)
-        secondary: '#12121C', // Using Sumi 900 as Secondary (Black)
+        // These four come from brand.json
+        primary: brand.colors.primary,
+        secondary: brand.colors.primary,
+        sidebar: {
+          DEFAULT: brand.colors.sidebar,
+          highlight: brand.colors.sidebarHighlight,
+        },
         stroke: '#E4E4E7', // Sumi 100
         gray: {
           ...colors.gray,
@@ -49,7 +55,7 @@ module.exports = {
           3: '#FAFAFA',
         },
         graydark: '#333A48',
-        whiten: '#FAF9F6', // Washi 50
+        whiten: brand.colors.background,
         whiter: '#F5F3EF', // Washi 100
         boxdark: '#24303F',
         'boxdark-2': '#1A222C',

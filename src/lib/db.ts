@@ -199,13 +199,19 @@ export async function listConnections(): Promise<Connection[]> {
 }
 
 export async function getConnection(connectionId: string) {
+  const owner_id = await getSessionUserId()
+  if (!owner_id) throw new Error('Not authenticated')
   const connRef = doc(db, 'connections', connectionId)
   const connSnap = await getDoc(connRef)
   if (!connSnap.exists()) throw new Error('Connection not found')
   const connection = { id: connSnap.id, ...connSnap.data() }
 
   const fetchCollection = async (coll: string, orderField = 'created_at', direction: 'asc'|'desc' = 'asc') => {
-    const q = query(collection(db, coll), where('connection_id', '==', connectionId))
+    const q = query(
+      collection(db, coll),
+      where('owner_id', '==', owner_id),
+      where('connection_id', '==', connectionId)
+    )
     const snap = await getDocs(q)
     const items = snap.docs.map(d => ({ id: d.id, ...d.data() }))
     items.sort((a: any, b: any) => {
@@ -376,9 +382,16 @@ export async function createJob(payload: Omit<Job,'id'|'owner_id'> & { owner_id?
 }
 
 export async function listVisits(job_id: string): Promise<Visit[]> {
-  const q = query(collection(db, 'visits'), where('job_id', '==', job_id), orderBy('scheduled_for', 'desc'))
+  const owner_id = await getSessionUserId()
+  if (!owner_id) return []
+  const q = query(
+    collection(db, 'visits'),
+    where('owner_id', '==', owner_id),
+    where('job_id', '==', job_id)
+  )
   const snapshot = await getDocs(q)
-  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Visit))
+  const visits = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Visit))
+  return visits.sort((a, b) => (b.scheduled_for || '').localeCompare(a.scheduled_for || ''))
 }
 
 export async function createVisit(job_id: string, scheduled_for: string | null) {
@@ -426,10 +439,11 @@ export async function uploadLogo(file: File): Promise<string> {
   const downloadURL = await getDownloadURL(storageRef)
   
   const settingsRef = doc(db, 'user_settings', owner_id)
-  await updateDoc(settingsRef, { 
-    'branding.logo_url': downloadURL,
+  // merge, so this also works for a new account that has no saved settings yet
+  await setDoc(settingsRef, {
+    branding: { logo_url: downloadURL },
     updated_at: new Date().toISOString()
-  })
+  }, { merge: true })
   return downloadURL
 }
 
@@ -437,9 +451,9 @@ export async function resetLogo(): Promise<void> {
     const owner_id = await getSessionUserId()
     if (!owner_id) throw new Error('Not authenticated')
     const settingsRef = doc(db, 'user_settings', owner_id)
-    await updateDoc(settingsRef, { 
-        'branding.logo_url': null,
+    await setDoc(settingsRef, {
+        branding: { logo_url: null },
         updated_at: new Date().toISOString()
-    })
+    }, { merge: true })
 }
 
